@@ -1,0 +1,325 @@
+header
+/* === STYLE GLOBAL === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f7f7f7 25%, #fff 100%);
+  background-image: radial-gradient(#f0f0f0 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: #333;
+}
+
+/* === HEADER / NAVBAR === */
+.site-header {
+  background: linear-gradient(90deg, #007bff, #00c3ff);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.site-header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* === SECTIONS GÉNÉRALES === */
+main {
+  padding: 40px;
+  text-align: center;
+}
+
+h2 {
+  color: #007bff;
+  margin-bottom: 20px;
+}
+
+p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+/* --- Conteneur de la grille --- */
+.produits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* --- Style de chaque produit --- */
+.produit {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.produit:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.produit img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.produit h3 {
+  font-size: 1.1rem;
+  margin: 10px 0 5px;
+  color: #333;
+}
+
+.produit p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.btn-panier {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-panier:hover {
+  background-color: #0056b3;
+}
+
+/* --- Bouton retour --- */
+.retour-menu {
+  display: block;
+  width: 180px;
+  margin: 30px auto;
+  text-align: center;
+  background-color: #ffc107;
+  color: black;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.retour-menu:hover {
+  background-color: #e0a800;
+}
+
+/* === CONTACT === */
+.contact-section {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+  animation: fadeIn 0.6s ease;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.contact-form button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3;
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  font-size: 0.9rem;
+}
+
+/* === ANIMATION === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 🌟 STYLE DU PANIER EN-TÊTE 🌟 */
+.panier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  color: white;
+  padding: 18px 30px;
+  border-bottom: 4px solid #0056b3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 12px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.panier-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.panier-info {
+  font-size: 1.1rem;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 10px 16px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* Icône panier 🛒 */
+.panier-info::before {
+  content: "🛒";
+  font-size: 1.3rem;
+}
+
+/* 🎯 ANIMATION quand on ajoute un article */
+.panier-info.flash {
+  animation: flash 0.5s ease;
+}
+
+@keyframes flash {
+  0% { background-color: rgba(255,255,255,0.2); transform: scale(1); }
+  50% { background-color: rgba(255,255,255,0.5); transform: scale(1.1); }
+  100% { background-color: rgba(255,255,255,0.2); transform: scale(1); }
+}
+/* ✅ Bouton flottant WhatsApp */
+.btn-whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25D366;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 50px;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s, background-color 0.3s;
+  z-index: 1000;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1ebe57;
+  transform: scale(1.05);
+}
+
+/* ✅ Bouton “Acheter sur WhatsApp” pour les produits */
+.btn-whatsapp-produit {
+  display: inline-block;
+  background-color: #25D366;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-whatsapp-produit:hover {
+  background-color: #1ebe57;
+  transform: scale(1.05);
+}
+/* Vidéo en background */
+#video-background {
+  position: fixed;   /* fixe la vidéo derrière tout */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* couvre toute la zone sans déformer */
+  z-index: -1;       /* derrière le contenu */
+}
+
+/* Contenu visible par-dessus */
+.contenu {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-align: center;
+  padding: 50px;
+}
+.contenu::before {
+  content: "";
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-color: rgba(0,0,0,0.4); /* voile transparent noir */
+  z-index: 0;
+}
